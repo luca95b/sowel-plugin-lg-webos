@@ -3,7 +3,7 @@
 Sowel integration for **LG webOS TVs**, over the local network: no LG account, no cloud. It drives several TVs
 of different models; one that is off or fails never stops the others.
 
-> Not released yet. Tried on one 2020 LG TV, without Sowel: pairing, sources, volume, mute, turning off and on.
+> Tried on one 2020 LG TV, without Sowel: pairing, sources, volume, mute, turning off and on.
 > The remote control keys were tried on that TV with a separate script, not with the plugin yet.
 
 ## Setup
