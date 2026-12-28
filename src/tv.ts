@@ -240,8 +240,7 @@ export class Tv {
     const pairing = this.options.pairing();
     if (!pairing) return this.setProblem("no answer: turn it on, and check its address");
     this.setOff();
-    if (this.wakeFailed) return;
-    this.setProblem(null);
+    if (!this.wakeFailed) this.setProblem(null);
     this.setOnline(pairing.macs.length > 0);
   }
 
@@ -520,8 +519,8 @@ export class Tv {
       ? "check its power, and its setting to be turned on from the network"
       : "Sowel is not on the TV's network, so its wake-up signal may not reach it (see the README about Docker)";
     this.wakeFailed = true;
+    // Not offline: the on/off button would go away, and with it the way to try again.
     this.setProblem(`it did not turn on: ${hint}`);
-    this.setOnline(false);
     throw new Error(`the TV did not turn on: ${hint}`);
   }
 

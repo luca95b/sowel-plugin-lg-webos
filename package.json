@@ -1,6 +1,6 @@
 {
   "name": "sowel-plugin-lg-webos",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sowel plugin: LG webOS TVs over the local network",
   "type": "module",
   "main": "dist/index.js",

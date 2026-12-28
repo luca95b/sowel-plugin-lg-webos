@@ -68,7 +68,8 @@ outside Docker, or turn the TV on by other means.
 ## What Sowel gets
 
 - **On/off**. A TV that does not answer is shown as off, since a TV goes silent a minute after it is turned
-  off. It is shown offline when it could not be turned on, or cannot be from the network.
+  off. When it does not turn on, Sowel raises an alarm and keeps it off, so that you can try again. It is shown
+  offline when it cannot be turned on from the network at all.
 - **Source**: live TV, the inputs and the apps, by the names the TV gives them. Choosing one turns the TV on
   first.
 - **Volume and mute**, when the TV reports them. With an external sound system it may not.

@@ -286,12 +286,16 @@ describe("LG webOS plugin", () => {
     expect(t.data.Living).toMatchObject({ power: true, input_source: "Music" });
   });
 
-  it("fails the order when the TV does not turn on, and shows it offline until it answers", async () => {
+  it("fails the order when the TV does not turn on, and keeps it off, so that it can be tried again", async () => {
     await begin(() => { t.living.silent = true; t.noWake(); });
     expect(await run(t.order("Living", "power", true), 26_000)).toContain("did not turn on");
     await wait(60_000);
-    expect(t.online).toMatchObject({ Living: "offline", Bedroom: "online" });
+    expect(t.online).toMatchObject({ Living: "online", Bedroom: "online" });
+    expect(t.data.Living.power).toBe(false);
     expect(t.plugin.getStatusDetail()).toContain("Living: it did not turn on");
+    const tries = t.wake.mock.calls.length;
+    expect(await run(t.order("Living", "power", true), 26_000)).toContain("did not turn on");
+    expect(t.wake.mock.calls.length).toBeGreaterThan(tries);
     t.living.turnOn();
     await wait(31_000);
     expect(t.online.Living).toBe("online");

@@ -2,7 +2,7 @@
   "id": "lg_webos",
   "type": "integration",
   "name": "LG webOS TV",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "LG webOS TVs over the local network: on/off, sources, volume, channel and remote keys",
   "icon": "Tv",
   "repo": "luca95b/sowel-plugin-lg-webos",
